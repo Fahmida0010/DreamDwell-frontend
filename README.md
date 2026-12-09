@@ -29,8 +29,8 @@ A modern **full-stack rental property marketplace** where tenants can discover r
 
 ## 📂 GitHub Repository
 
-- **Frontend:** https://github.com/Fahmida0010/RentNest-frontend.git
-- **Backend:** https://github.com/Fahmida0010/RentNest-backend.git
+- **Frontend:** https://github.com/Fahmida0010/DreamDwell-frontend.git
+- **Backend:** https://github.com/Fahmida0010/DreamDwell-backend.git
 
 ---
 
@@ -211,8 +211,8 @@ src
 ### 1. Clone Repository
 
 ```bash
-git clone [https://github.com/Fahmida0010/RentNest-frontend.git](https://github.com/Fahmida0010/RentNest-frontend.git)
-cd RentNest-frontend
+git clone [https://github.com/Fahmida0010/DreamDwell-frontend.git](https://github.com/Fahmida0010/DreamDwell-frontend.git)
+cd DreamDwell-frontend
 
 ```
 
