@@ -1,4 +1,4 @@
-# 🏠 RentNest
+# 🏠 DreamDwell
 
 > **Find & List Rental Properties with Ease**
 
@@ -8,72 +8,66 @@ A modern **full-stack rental property marketplace** where tenants can discover r
 
 ## 🌐 Live Demo
 
-🔗 **Frontend:** https://rent-nest-frontend-three.vercel.app
-
-🔗 **Backend API:** https://rentnestb.vercel.app
+- 🔗 **Frontend:** https://rent-nest-frontend-three.vercel.app
+- 🔗 **Backend API:** https://rentnestb.vercel.app
 
 ---
 
-##Admin Demo ={
-admin email= ahsan@gmail.com 
- password= Ahsan26} ,
- 
-Tenant demo= {"email": "rahiyan@example.com",
-    "password": "Rahiyan@123"}  
-    
-Landlord demo ={"email": "kobir@gmail.com",
-    "password": "Kobir26"}
+## 🔐 Demo Credentials
+
+- **Admin Demo:**
+  - Email: `ahsan@gmail.com`
+  - Password: `Ahsan26`
+- **Tenant Demo:**
+  - Email: `rahiyan@example.com`
+  - Password: `Rahiyan@123`
+- **Landlord Demo:**
+  - Email: `kobir@gmail.com`
+  - Password: `Kobir26`
+
+---
 
 ## 📂 GitHub Repository
 
-### Frontend
-https://github.com/Fahmida0010/RentNest-frontend.git
-
-### Backend
-https://github.com/Fahmida0010/RentNest-backend.git
+- **Frontend:** https://github.com/Fahmida0010/RentNest-frontend.git
+- **Backend:** https://github.com/Fahmida0010/RentNest-backend.git
 
 ---
 
-# 📖 Project Overview
+## 📖 Project Overview
 
-RentNest is a modern full-stack rental marketplace built with **Next.js**, **Node.js**, **Express**, **PostgreSQL**, and **Prisma**.
+**DreamDwell** is a modern full-stack rental marketplace built with **Next.js**, **Node.js**, **Express**, **PostgreSQL**, and **Prisma**.
 
 The platform supports three different user roles:
 
-- 👤 Tenant
-- 🏠 Landlord
-- 🛡️ Admin
+- 👤 **Tenant**
+- 🏠 **Landlord**
+- 🛡️ **Admin**
 
-Each role has its own dashboard, permissions, and features.
+Each role has its own dashboard, permissions, and features:
 
-Landlords can create rental listings, manage requests, and monitor tenants.
-
-Tenants can search properties, submit rental requests, complete secure online payments, and leave reviews.
-
-Admins can manage users, listings, rental requests, and categories.
+- **Landlords** can create rental listings, manage requests, and monitor tenants.
+- **Tenants** can search properties, submit rental requests, complete secure online payments, and leave reviews.
+- **Admins** can manage users, listings, rental requests, and categories.
 
 ---
 
-# ✨ Key Features
+## ✨ Key Features
 
-## 🌍 Public
+### 🌍 Public
 
 - Browse rental properties
 - Property details page
 - Search properties
-- Filter by
-
+- Filter by:
   - Location
   - Price
   - Property Type
   - Amenities
-
 - Featured properties
 - Responsive UI
 
----
-
-## 👤 Tenant
+### 👤 Tenant
 
 - Registration & Login
 - JWT Authentication
@@ -85,9 +79,7 @@ Admins can manage users, listings, rental requests, and categories.
 - Leave Reviews
 - Update Profile
 
----
-
-## 🏠 Landlord
+### 🏠 Landlord
 
 - Property CRUD
 - Upload Property Images
@@ -98,9 +90,7 @@ Admins can manage users, listings, rental requests, and categories.
 - View Tenant Information
 - Dashboard Analytics
 
----
-
-## 🛡️ Admin
+### 🛡️ Admin
 
 - Manage Users
 - Ban / Unban Users
@@ -111,31 +101,28 @@ Admins can manage users, listings, rental requests, and categories.
 
 ---
 
-# 🔒 Authentication
+## 🔒 Authentication
 
 - JWT Authentication
-- Role Based Authorization
+- Role-Based Authorization
 - Protected Routes
-- Password Hashing (bcrypt)
+- Password Hashing (`bcrypt`)
 
 ---
 
-# 💳 Payment
+## 💳 Payment
 
-- SSLCommerz Integration
-
-Features:
-
-- Payment Session
-- Payment Verification
-- Payment History
-- Transaction Tracking
+- **SSLCommerz Integration**
+  - Payment Session
+  - Payment Verification
+  - Payment History
+  - Transaction Tracking
 
 ---
 
-# 🛠 Tech Stack
+## 🛠️ Tech Stack
 
-## Frontend
+### Frontend
 
 - Next.js 16
 - React
@@ -150,9 +137,7 @@ Features:
 - Sonner
 - JWT Decode
 
----
-
-## Backend
+### Backend
 
 - Node.js
 - Express.js
@@ -169,20 +154,18 @@ Features:
 - CORS
 - Dotenv
 
----
-
-## Database
+### Database
 
 - PostgreSQL
 - Prisma ORM
 
 ---
 
-# 🗂 Project Structure
+## 🗂️ Project Structure
 
-## Frontend
+### Frontend
 
-```
+```text
 src
 │
 ├── app
@@ -196,13 +179,12 @@ src
 ├── constants
 ├── middleware.ts
 └── assets
-```
-
----
-
-## Backend
 
 ```
+
+### Backend
+
+```text
 src
 │
 ├── app
@@ -219,94 +201,95 @@ src
 ├── prisma
 ├── app.ts
 └── server.ts
+
 ```
 
 ---
 
-# 🚀 Installation
+## 🚀 Installation
 
-## Clone Repository
+### 1. Clone Repository
 
 ```bash
-git clone https://github.com/Fahmida0010/RentNest-frontend.git
-```
+git clone [https://github.com/Fahmida0010/RentNest-frontend.git](https://github.com/Fahmida0010/RentNest-frontend.git)
+cd RentNest-frontend
 
 ```
-cd rentnest-frontend
-```
 
-Install dependencies
+### 2. Install Dependencies
 
 ```bash
 npm install
+
 ```
 
-Create .env
+### 3. Create `.env`
 
 ```env
 PORT=5000
 
 DATABASE_URL=
+DIRECT_URL=
 
 JWT_ACCESS_SECRET=
-
 JWT_ACCESS_EXPIRES_IN=7d
 
 BCRYPT_SALT_ROUNDS=12
 
 SSL_STORE_ID=
-
 SSL_STORE_PASSWORD=
-
 SSL_PAYMENT_API=
-
 SSL_VALIDATION_API=
+
 ```
 
-Generate Prisma Client
+### 4. Generate Prisma Client
 
 ```bash
 npx prisma generate
+
 ```
 
-Push Database
+### 5. Push Database Schema
 
 ```bash
 npx prisma db push
+
 ```
 
-Run Development
+### 6. Run Development Server
 
 ```bash
 npm run dev
+
 ```
 
 ---
 
-# 📚 API Documentation
+## 📚 API Documentation
 
-- Authentication
-- Properties
-- Categories
-- Rental Requests
-- Payments
-- Reviews
-- Admin
+* Authentication
+* Properties
+* Categories
+* Rental Requests
+* Payments
+* Reviews
+* Admin
 
-API Documentation available using:
+API documentation available using:
 
-- Swagger
-- Postman Collection
+* Swagger
+* Postman Collection
 
 ---
 
-# ✅ Validation
+## ✅ Validation
 
-- Zod Validation
-- Global Error Handler
-- Structured Error Response
+* Zod Validation
+* Global Error Handler
+* Structured Error Response
 
-Example
+Example:
 
 ```json
 {
@@ -319,31 +302,36 @@ Example
     }
   ]
 }
+
 ```
 
 ---
 
-# 👥 User Roles
+## 👥 User Roles
 
 | Role | Permissions |
-|------|-------------|
+| --- | --- |
 | Tenant | Browse, Rent, Pay, Review |
 | Landlord | Manage Properties & Requests |
 | Admin | Manage Entire Platform |
 
 ---
 
-# 📦 Future Improvements
+## 📦 Future Improvements
 
-- Wishlist
-- Notifications
-- Email Verification
-- Forgot Password
-- Google Authentication
-- Property Map
-- Chat System
-- Analytics Dashboard
+* Wishlist
+* Notifications
+* Email Verification
+* Forgot Password
+* Google Authentication
+* Property Map
+* Chat System
+* Analytics Dashboard
 
-
+---
 
 ⭐ If you like this project, consider giving it a star!
+
+```
+
+```
