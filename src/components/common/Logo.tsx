@@ -8,7 +8,7 @@ export default function Logo() {
         <Home className="h-6 w-6" />
       </div>
       <span className="tracking-tight text-red-950">
-        Rent<span className="text-green-600 font-bold">Nest</span>
+        Dream<span className="text-green-600 font-bold">Dwell</span>
       </span>
     </Link>
   );

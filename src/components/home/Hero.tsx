@@ -45,7 +45,7 @@ export default function Hero() {
       
         
         <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight leading-tight drop-shadow-md text-white">
-          Discover Your Perfect <span className="text-primary">Nest</span> To Rent
+        Discover Your <span className="text-primary">DreamDwell</span> To Rent
         </h1>
         
         <p className="text-base md:text-xl max-w-2xl mx-auto text-neutral-200 drop-shadow">

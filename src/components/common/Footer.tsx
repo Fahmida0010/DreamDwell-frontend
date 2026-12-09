@@ -49,7 +49,7 @@ export default function Footer() {
         <div className="flex flex-col gap-5">
           <Logo />
           <p className="text-sm text-slate-500 leading-relaxed">
-            Find and list premium rental properties with ease. RentNest connects landlords and verified tenants seamlessly.
+            Find and list premium rental properties with ease. DreamDwell connects landlords and verified tenants seamlessly.
           </p>
           
           {/* Social Media Links Section */}
@@ -106,7 +106,7 @@ export default function Footer() {
       {/* Bottom Section */}
       <div className="border-t
        border-slate-200 py-6 text-center text-xs text-slate-400 tracking-wide bg-slate-100/60">
-        <p>© {currentYear} RentNest. All rights reserved.</p>
+        <p>© {currentYear} DreamDwell. All rights reserved.</p>
       </div>
     </footer>
   );
