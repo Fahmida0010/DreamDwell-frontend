@@ -89,7 +89,7 @@ export default function PropertiesMainPage() {
           {/* Grid View Shadow Skeleton */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
             {[1, 2, 3, 4, 5, 6].map((item) => (
-              <div key={item} className="card bg-base-100 rounded-2xl shadow-md border border-base-300 overflow-hidden flex flex-col justify-between">
+              <div key={item} className="card bg-base-100 rounded-2xl shadow-md overflow-hidden flex flex-col justify-between">
                 {/* Image Placeholder Skeleton */}
                 <div className="skeleton aspect-[4/3] w-full rounded-none"></div>
 
@@ -169,7 +169,7 @@ export default function PropertiesMainPage() {
         {filteredProperties.length > 0 ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
             {filteredProperties.map((property) => (
-              <div key={property.id} className="card bg-base-100 rounded-2xl shadow-sm border border-base-300 hover:shadow-md transition-all overflow-hidden flex flex-col justify-between group">
+              <div key={property.id} className="card bg-base-100 rounded-2xl shadow-sm hover:shadow-md transition-all overflow-hidden flex flex-col justify-between group">
                 <figure className="aspect-[4/3] relative bg-base-200 w-full overflow-hidden">
                   <img src={property.images?.[0] || "/placeholder.jpg"} alt={property.title} className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500" />
                   <span className={`absolute top-3 right-3 badge font-bold border-none px-3 py-2.5 shadow-sm text-xs ${property.status === "AVAILABLE" ? "bg-success text-success-content" : "bg-error text-error-content"}`}>{property.status}</span>
@@ -188,9 +188,9 @@ export default function PropertiesMainPage() {
                       <div className="flex items-center gap-1"><BedDouble className="w-4 h-4 text-primary" /> <span>{property.bedrooms} Beds</span></div>
                       <div className="flex items-center gap-1"><Bath className="w-4 h-4 text-primary" /> <span>{property.bathrooms} Baths</span></div>
                     </div>
-                    <Link href={`/properties/${property.id}`} className="btn bg-amber-300 btn-block rounded-xl 
-                    text-green-900 font-bold gap-2 text-sm shadow-sm">
-                      View Details <ArrowRight className="w-4 h-4 flex bg-green-500" />
+                    <Link href={`/properties/${property.id}`} className="btn bg-amber-300 hover:bg-amber-400 border-none btn-block rounded-xl text-green-900 font-bold text-sm shadow-sm inline-flex items-center justify-center gap-2">
+                      <span>View Details</span>
+                      <ArrowRight className="w-4 h-4 shrink-0" />
                     </Link>
                   </div>
                 </div>
