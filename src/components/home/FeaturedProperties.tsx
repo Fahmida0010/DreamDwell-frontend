@@ -47,12 +47,44 @@ export default function FeaturedProperties() {
   // Skeleton Loader for UX
   if (loading) {
     return (
-      <section className="py-16 bg-base-100">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-          <div className="text-center space-y-2 max-w-lg mx-auto skeleton h-8 w-3/4 bg-base-300"></div>
+      <section className="py-16 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+          {/* Header Skeleton */}
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div className="space-y-2">
+              <div className="h-9 sm:h-10 w-64 bg-gray-200 animate-pulse rounded-xl mx-auto md:mx-0"></div>
+              <div className="h-4 w-80 max-w-full bg-gray-100 animate-pulse rounded-lg mx-auto md:mx-0"></div>
+            </div>
+            <div className="hidden md:block">
+              <div className="h-11 w-44 bg-gray-200 animate-pulse rounded-xl"></div>
+            </div>
+          </div>
+
+          {/* Grid View Skeleton */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
             {[...Array(6)].map((_, index) => (
-              <div key={index} className="card bg-base-100 border border-base-300 rounded-2xl h-[420px] skeleton bg-base-200"></div>
+              <div
+                key={index}
+                className="card bg-white rounded-2xl shadow-sm overflow-hidden flex flex-col justify-between"
+              >
+                <div className="aspect-[4/3] w-full bg-gray-200 animate-pulse"></div>
+
+                <div className="p-5 flex-grow flex flex-col justify-between space-y-4">
+                  <div className="space-y-2">
+                    <div className="h-6 w-3/4 bg-gray-200 animate-pulse rounded-md"></div>
+                    <div className="h-8 w-1/2 bg-gray-200 animate-pulse rounded-md"></div>
+                    <div className="h-4 w-2/3 bg-gray-100 animate-pulse rounded-md"></div>
+                  </div>
+
+                  <div className="pt-3 flex flex-col gap-3">
+                    <div className="flex gap-4">
+                      <div className="h-4 w-16 bg-gray-100 animate-pulse rounded"></div>
+                      <div className="h-4 w-16 bg-gray-100 animate-pulse rounded"></div>
+                    </div>
+                    <div className="h-12 w-full bg-gray-200 animate-pulse rounded-xl"></div>
+                  </div>
+                </div>
+              </div>
             ))}
           </div>
         </div>
@@ -87,7 +119,7 @@ export default function FeaturedProperties() {
             {featuredProperties.map((property) => (
               <div 
                 key={property.id} 
-                className="card bg-base-100 rounded-2xl shadow-sm border border-base-300 hover:shadow-md transition-all overflow-hidden flex flex-col justify-between group"
+                className="card bg-base-100 rounded-2xl shadow-sm hover:shadow-md transition-all overflow-hidden flex flex-col justify-between group"
               >
                 {/* Image Container with next/image */}
                 <figure className="aspect-[4/3] relative bg-base-200 w-full overflow-hidden">
@@ -126,7 +158,7 @@ export default function FeaturedProperties() {
                   </div>
 
                   {/* Amenities & Link */}
-                  <div className="pt-3 border-t border-base-200 flex flex-col gap-3">
+                  <div className="pt-3 flex flex-col gap-3">
                     <div className="flex gap-4 text-xs font-semibold text-base-content/70">
                       <div className="flex items-center gap-1">
                         <BedDouble className="w-4 h-4 text-primary" /> 
@@ -140,9 +172,10 @@ export default function FeaturedProperties() {
                     
                     <Link 
                       href={`/properties/${property.id}`} 
-                      className="btn bg-amber-300 btn-block rounded-xl font-bold gap-2  text-green-500 text-sm shadow-sm"
+                      className="w-full h-12 rounded-xl bg-amber-300 hover:bg-amber-400 text-green-900 font-bold text-sm shadow-sm flex items-center justify-center gap-2 transition-colors"
                     >
-                      View Details <ArrowRight className="w-4 h-4 text-green-500" />
+                      <span>View Details</span>
+                      <ArrowRight className="w-4 h-4 text-green-900 shrink-0" />
                     </Link>
                   </div>
                 </div>
@@ -150,7 +183,7 @@ export default function FeaturedProperties() {
             ))}
           </div>
         ) : (
-          <div className="bg-base-100 border border-base-300 p-12 text-center rounded-2xl max-w-md mx-auto">
+          <div className="bg-base-100 p-12 text-center rounded-2xl max-w-md mx-auto">
             <h3 className="font-bold text-lg text-base-content">No properties available at the moment.</h3>
           </div>
         )}

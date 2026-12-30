@@ -129,7 +129,7 @@ export default function LoginPage() {
                     }`}
                   >
                     <div className="text-xs font-bold text-slate-800">{demo.role}</div>
-                    <div className="text-[11px] text-slate-500 truncate">{demo.email}</div>
+                
                   </button>
                 );
               })}
