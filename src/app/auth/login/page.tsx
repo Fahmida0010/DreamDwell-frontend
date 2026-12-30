@@ -6,6 +6,24 @@ import Link from "next/link";
 import axiosInstance from "@/lib/axios";
 import Cookies from "js-cookie";
 
+const DEMO_CREDENTIALS = [
+  {
+    role: "Admin Demo",
+    email: "ahsan@gmail.com",
+    password: "Ahsan26",
+  },
+  {
+    role: "Tenant Demo",
+    email: "rahiyan@example.com",
+    password: "Rahiyan@123",
+  },
+  {
+    role: "Landlord Demo",
+    email: "kobir@gmail.com",
+    password: "Kobir26",
+  },
+];
+
 export default function LoginPage() {
   const router = useRouter();
   const [formData, setFormData] = useState({ email: "", password: "" });
@@ -15,6 +33,11 @@ export default function LoginPage() {
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
+  };
+
+  const handleDemoFill = (email: string, password: string) => {
+    setError("");
+    setFormData({ email, password });
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -79,6 +102,39 @@ export default function LoginPage() {
           </div>
 
           {error && <p className="text-red-500 text-sm text-center bg-red-50 p-3 rounded-xl border border-red-100">{error}</p>}
+
+          {/* Responsive Demo Credentials */}
+          <div className="rounded-xl border border-slate-200 bg-slate-50/80 p-3.5 space-y-2.5">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs font-bold uppercase tracking-wider text-slate-600">
+                Demo Credentials
+              </span>
+              <span className="text-[11px] text-slate-400">Click to auto-fill</span>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              {DEMO_CREDENTIALS.map((demo) => {
+                const isSelected =
+                  formData.email === demo.email && formData.password === demo.password;
+
+                return (
+                  <button
+                    key={demo.role}
+                    type="button"
+                    onClick={() => handleDemoFill(demo.email, demo.password)}
+                    className={`text-left rounded-lg border px-3 py-2 transition-all ${
+                      isSelected
+                        ? "border-blue-600 bg-blue-50/80 ring-1 ring-blue-600/20"
+                        : "border-slate-200 bg-white hover:border-blue-400 hover:bg-blue-50/40"
+                    }`}
+                  >
+                    <div className="text-xs font-bold text-slate-800">{demo.role}</div>
+                    <div className="text-[11px] text-slate-500 truncate">{demo.email}</div>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
 
           <form onSubmit={handleSubmit} className="space-y-5">
             <div>

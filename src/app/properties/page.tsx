@@ -71,41 +71,53 @@ export default function PropertiesMainPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-base-200 py-8 px-4 sm:px-6 lg:px-8">
+      <div className="min-h-screen bg-white py-8 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto space-y-8">
           {/* Header Skeleton */}
-          <div className="space-y-3">
-            <div className="skeleton h-9 w-64 rounded-xl"></div>
-            <div className="skeleton h-4 w-48 rounded-lg"></div>
+          <div className="text-center sm:text-left space-y-2">
+            <div className="h-9 sm:h-10 w-64 bg-gray-200 animate-pulse rounded-xl mx-auto sm:mx-0"></div>
+            <div className="h-4 w-80 max-w-full bg-gray-100 animate-pulse rounded-lg mx-auto sm:mx-0"></div>
           </div>
 
           {/* Filter Bar Skeleton */}
-          <div className="bg-base-100 p-4 sm:p-6 rounded-2xl shadow-sm border border-base-300 grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div className="skeleton h-12 w-full rounded-xl"></div>
-            <div className="skeleton h-12 w-full rounded-xl"></div>
-            <div className="skeleton h-12 w-full rounded-xl"></div>
+          <div className="bg-white p-4 sm:p-6 rounded-2xl shadow-sm grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
+            <div className="w-full space-y-2">
+              <div className="h-3.5 w-24 bg-gray-200 animate-pulse rounded"></div>
+              <div className="h-12 w-full bg-gray-100 animate-pulse rounded-xl"></div>
+            </div>
+            <div className="w-full space-y-2">
+              <div className="h-3.5 w-20 bg-gray-200 animate-pulse rounded"></div>
+              <div className="h-12 w-full bg-gray-100 animate-pulse rounded-xl"></div>
+            </div>
+            <div className="w-full space-y-2">
+              <div className="flex justify-between">
+                <div className="h-3.5 w-20 bg-gray-200 animate-pulse rounded"></div>
+                <div className="h-3.5 w-16 bg-gray-200 animate-pulse rounded"></div>
+              </div>
+              <div className="h-5 w-full bg-gray-100 animate-pulse rounded-full"></div>
+            </div>
           </div>
 
-          {/* Grid View Shadow Skeleton */}
+          {/* Grid View Skeleton */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
             {[1, 2, 3, 4, 5, 6].map((item) => (
-              <div key={item} className="card bg-base-100 rounded-2xl shadow-md overflow-hidden flex flex-col justify-between">
+              <div key={item} className="card bg-white rounded-2xl shadow-sm overflow-hidden flex flex-col justify-between">
                 {/* Image Placeholder Skeleton */}
-                <div className="skeleton aspect-[4/3] w-full rounded-none"></div>
+                <div className="aspect-[4/3] w-full bg-gray-200 animate-pulse"></div>
 
                 <div className="p-5 flex-grow flex flex-col justify-between space-y-4">
-                  <div className="space-y-3">
-                    <div className="skeleton h-6 w-3/4 rounded-md"></div>
-                    <div className="skeleton h-8 w-1/2 rounded-md"></div>
-                    <div className="skeleton h-4 w-2/3 rounded-md"></div>
+                  <div className="space-y-2">
+                    <div className="h-6 w-3/4 bg-gray-200 animate-pulse rounded-md"></div>
+                    <div className="h-8 w-1/2 bg-gray-200 animate-pulse rounded-md"></div>
+                    <div className="h-4 w-2/3 bg-gray-100 animate-pulse rounded-md"></div>
                   </div>
 
-                  <div className="pt-3 border-t border-base-200 space-y-3">
+                  <div className="pt-3 flex flex-col gap-3">
                     <div className="flex gap-4">
-                      <div className="skeleton h-4 w-16 rounded"></div>
-                      <div className="skeleton h-4 w-16 rounded"></div>
+                      <div className="h-4 w-16 bg-gray-100 animate-pulse rounded"></div>
+                      <div className="h-4 w-16 bg-gray-100 animate-pulse rounded"></div>
                     </div>
-                    <div className="skeleton h-11 w-full rounded-xl"></div>
+                    <div className="h-12 w-full bg-gray-200 animate-pulse rounded-xl"></div>
                   </div>
                 </div>
               </div>
@@ -126,7 +138,7 @@ export default function PropertiesMainPage() {
         </div>
 
         {/* Filters */}
-        <div className="bg-base-100 p-4 sm:p-6 rounded-2xl shadow-sm border border-base-300 grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
+        <div className="bg-base-100 p-4 sm:p-6 rounded-2xl shadow-sm grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
           <div className="form-control w-full">
             <label className="label font-bold text-xs uppercase text-base-content/60"><Search className="w-3.5 h-3.5" /> Filter Keyword</label>
             <input 
@@ -134,7 +146,7 @@ export default function PropertiesMainPage() {
               placeholder="Search location..." 
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="input input-bordered w-full rounded-xl bg-base-200 focus:outline-primary"
+              className="input w-full rounded-xl bg-base-200 focus:outline-primary"
             />
           </div>
 
@@ -143,7 +155,7 @@ export default function PropertiesMainPage() {
             <select 
               value={selectedCategory} 
               onChange={(e) => setSelectedCategory(e.target.value)}
-              className="select select-bordered w-full rounded-xl bg-base-200 focus:outline-primary text-base-content"
+              className="select w-full rounded-xl bg-base-200 focus:outline-primary text-base-content"
             >
               <option value="All">All Categories</option>
               {categories.map((cat) => (
@@ -183,12 +195,15 @@ export default function PropertiesMainPage() {
                     <div className="flex items-center gap-1.5 text-base-content/60 text-xs"><MapPin className="w-3.5 h-3.5 text-primary shrink-0" /> <span className="truncate">{property.location}</span></div>
                   </div>
 
-                  <div className="pt-3 border-t border-base-200 flex flex-col gap-3">
+                  <div className="pt-3 flex flex-col gap-3">
                     <div className="flex gap-4 text-xs font-semibold text-base-content/70">
                       <div className="flex items-center gap-1"><BedDouble className="w-4 h-4 text-primary" /> <span>{property.bedrooms} Beds</span></div>
                       <div className="flex items-center gap-1"><Bath className="w-4 h-4 text-primary" /> <span>{property.bathrooms} Baths</span></div>
                     </div>
-                    <Link href={`/properties/${property.id}`} className="btn bg-amber-300 hover:bg-amber-400 border-none btn-block rounded-xl text-green-900 font-bold text-sm shadow-sm inline-flex items-center justify-center gap-2">
+                    <Link
+                      href={`/properties/${property.id}`}
+                      className="w-full h-12 rounded-xl bg-amber-300 hover:bg-amber-400 text-green-900 font-bold text-sm shadow-sm flex items-center justify-center gap-2 transition-colors"
+                    >
                       <span>View Details</span>
                       <ArrowRight className="w-4 h-4 shrink-0" />
                     </Link>
@@ -198,7 +213,7 @@ export default function PropertiesMainPage() {
             ))}
           </div>
         ) : (
-          <div className="bg-base-100 border border-base-300 p-12 text-center rounded-2xl max-w-md mx-auto">
+          <div className="bg-base-100 p-12 text-center rounded-2xl max-w-md mx-auto">
             <h3 className="font-bold text-lg text-base-content">No properties match your filter.</h3>
           </div>
         )}
