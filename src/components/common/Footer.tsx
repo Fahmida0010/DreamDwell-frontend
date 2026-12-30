@@ -8,32 +8,32 @@ import { FaFacebook, FaYoutube, FaGithub, FaLinkedin } from "react-icons/fa6";
 export default function Footer() {
   const currentYear = new Date().getFullYear();
 
-  // সোশাল মিডিয়া লিঙ্কগুলোর নতুন কনফিগারেশন (ডিফল্ট রিয়েল কালার এবং হোভারে গ্রে)
+  
   const socialLinks = [
     { 
       icon: FaFacebook, 
-      href: "https://facebook.com", 
+      href: "https://www.facebook.com/nihsanga.cetana", 
       label: "Facebook", 
       defaultColor: "text-[#1877F2]", // Real Facebook Blue
       hoverColor: "hover:text-neutral-500 hover:bg-neutral-100 hover:border-neutral-300" 
     },
     { 
       icon: FaYoutube, 
-      href: "https://youtube.com", 
+      href: "https://www.youtube.com/@ciencefiction", 
       label: "YouTube", 
       defaultColor: "text-[#FF0000]", // Real YouTube Red
       hoverColor: "hover:text-neutral-500 hover:bg-neutral-100 hover:border-neutral-300" 
     },
     { 
       icon: FaGithub, 
-      href: "https://github.com", 
+      href: "https://github.com/Fahmida0010", 
       label: "GitHub", 
       defaultColor: "text-[#24292F]", // Real GitHub Black
       hoverColor: "hover:text-neutral-500 hover:bg-neutral-100 hover:border-neutral-300" 
     },
     { 
       icon: FaLinkedin, 
-      href: "https://linkedin.com", 
+      href: "https://www.linkedin.com/in/fahmida-akter-tanjina/", 
       label: "LinkedIn", 
       defaultColor: "text-[#0A66C2]", // Real LinkedIn Blue
       hoverColor: "hover:text-neutral-500 hover:bg-neutral-100 hover:border-neutral-300" 
