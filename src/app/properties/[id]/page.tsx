@@ -313,7 +313,7 @@ export default function PropertyDetailsPage() {
                 <p className="text-xs font-bold text-base-content/40 uppercase tracking-wider mb-1">Rent / Month</p>
                 <p className="text-3xl sm:text-4xl font-black text-emerald-600">
                   ৳{property.price.toLocaleString()}
-                  <span className="text-xs font-semibold text-base-content/50 lowercase ml-1">/mo</span>
+                  <span className="text-xs font-semibold text-base-content/50 lowercase ml-1">/month</span>
                 </p>
               </div>
 
