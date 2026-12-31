@@ -5,7 +5,6 @@ import Swal from 'sweetalert2';
 import Link from 'next/link';
 import axiosInstance from '@/lib/axios';
 import { Pencil, Trash2, Loader2, Plus, MapPin, Tag } from 'lucide-react';
-import Loading from "@/app/Loading/Loading";
 
 interface Property {
   id: string;
@@ -16,6 +15,82 @@ interface Property {
   category?: {
     name: string;
   };
+}
+
+function MyPropertiesSkeleton() {
+  return (
+    <div className="max-w-7xl mx-auto p-4 md:p-6 bg-white shadow-sm rounded-xl mt-4 md:mt-8 border border-gray-200 animate-pulse">
+      {/* Header Skeleton */}
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6 pb-5 border-b border-gray-100">
+        <div className="space-y-2">
+          <div className="h-7 w-52 rounded-lg bg-gray-200" />
+          <div className="h-4 w-72 max-w-full rounded bg-gray-100" />
+        </div>
+        <div className="h-10 w-full sm:w-44 rounded-lg bg-gray-200" />
+      </div>
+
+      {/* Mobile View Skeleton */}
+      <div className="grid grid-cols-1 gap-4 md:hidden">
+        {[0, 1, 2].map((item) => (
+          <div
+            key={item}
+            className="bg-white border border-gray-200 rounded-xl p-4 shadow-sm flex flex-col justify-between"
+          >
+            <div>
+              <div className="flex justify-between items-start gap-2 mb-2">
+                <div className="h-5 w-44 rounded bg-gray-200" />
+                <div className="h-5 w-20 rounded-full bg-gray-100" />
+              </div>
+              <div className="space-y-2 my-3">
+                <div className="h-4 w-32 rounded bg-gray-100" />
+                <div className="h-4 w-40 rounded bg-gray-100" />
+              </div>
+            </div>
+            <div className="mt-2">
+              <div className="flex justify-between items-center mb-3">
+                <div className="h-3.5 w-20 rounded bg-gray-100" />
+                <div className="h-6 w-20 rounded bg-gray-200" />
+              </div>
+              <div className="flex gap-2 pt-3 border-t border-gray-100">
+                <div className="flex-1 h-9 rounded-lg bg-gray-100" />
+                <div className="flex-1 h-9 rounded-lg bg-gray-100" />
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* Desktop View Skeleton Table */}
+      <div className="hidden md:block overflow-hidden border border-gray-200 rounded-xl shadow-sm bg-white">
+        <div className="bg-gray-50 px-6 py-4 flex items-center justify-between gap-4 border-b border-gray-200">
+          <div className="h-3.5 w-24 rounded bg-gray-200" />
+          <div className="h-3.5 w-20 rounded bg-gray-200" />
+          <div className="h-3.5 w-24 rounded bg-gray-200" />
+          <div className="h-3.5 w-16 rounded bg-gray-200" />
+          <div className="h-3.5 w-16 rounded bg-gray-200" />
+          <div className="h-3.5 w-20 rounded bg-gray-200" />
+        </div>
+        <div className="divide-y divide-gray-200">
+          {[0, 1, 2, 3, 4].map((row) => (
+            <div
+              key={row}
+              className="px-6 py-4 flex items-center justify-between gap-4"
+            >
+              <div className="h-4 w-48 rounded bg-gray-200" />
+              <div className="h-4 w-24 rounded bg-gray-100" />
+              <div className="h-4 w-36 rounded bg-gray-100" />
+              <div className="h-4 w-16 rounded bg-gray-200" />
+              <div className="h-6 w-24 rounded-full bg-gray-100" />
+              <div className="flex items-center space-x-2.5">
+                <div className="w-9 h-9 rounded-lg bg-gray-100" />
+                <div className="w-9 h-9 rounded-lg bg-gray-100" />
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
 }
 
 const MyProperties: React.FC = () => {
@@ -153,7 +228,7 @@ const MyProperties: React.FC = () => {
   };
 
   if (loading) {
-    return <Loading/>;
+    return <MyPropertiesSkeleton />;
   }
 
   return (
