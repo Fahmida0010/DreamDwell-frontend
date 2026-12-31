@@ -19,34 +19,34 @@ function TenantOverviewSkeleton() {
     <div className="space-y-8 animate-pulse">
       {/* Header Skeleton */}
       <div className="space-y-2">
-        <div className="h-7 w-48 rounded-lg bg-base-300/70" />
-        <div className="h-4 w-72 rounded-md bg-base-300/50" />
+        <div className="h-8 w-48 max-w-full rounded-lg bg-gray-200" />
+        <div className="h-4 w-72 max-w-full rounded-md bg-gray-100" />
       </div>
 
       {/* Stats Cards Skeleton */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {[0, 1, 2].map((item) => (
           <div
             key={item}
-            className="card bg-base-100 shadow-sm p-6 flex flex-row items-center justify-between rounded-2xl"
+            className="bg-white shadow-sm p-6 flex items-center justify-between rounded-2xl"
           >
-            <div className="space-y-3">
-              <div className="h-4 w-32 rounded bg-base-300/60" />
-              <div className="h-9 w-16 rounded-lg bg-base-300/80" />
+            <div className="space-y-2">
+              <div className="h-5 w-36 rounded bg-gray-100" />
+              <div className="h-9 w-16 rounded-lg bg-gray-200" />
             </div>
-            <div className="h-14 w-14 rounded-xl bg-base-300/60" />
+            <div className="w-14 h-14 rounded-xl bg-gray-200 shrink-0" />
           </div>
         ))}
       </div>
 
       {/* Chart Skeleton */}
-      <div className="card bg-base-100 shadow-sm p-6 rounded-2xl space-y-4">
-        <div className="h-6 w-52 rounded-lg bg-base-300/70" />
-        <div className="w-full h-64 flex items-end justify-between gap-4 px-4 pt-6">
+      <div className="bg-white shadow-sm p-6 rounded-2xl space-y-4">
+        <div className="h-7 w-52 max-w-full rounded-lg bg-gray-200" />
+        <div className="w-full h-64 flex items-end justify-between gap-3 sm:gap-6 px-2 sm:px-6 pt-4">
           {[45, 80, 55, 95, 65, 75].map((height, idx) => (
             <div
               key={idx}
-              className="flex-1 rounded-t-lg bg-base-300/60"
+              className="flex-1 max-w-[50px] rounded-t-lg bg-gray-200"
               style={{ height: `${height}%` }}
             />
           ))}
@@ -119,19 +119,19 @@ export default function TenantOverview() {
       </div>
 
       {/* Stats Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {stats.map((stat, index) => {
           const Icon = stat.icon;
           return (
             <div
               key={index}
-              className="card bg-base-100 shadow-sm p-6 flex flex-row items-center justify-between rounded-2xl"
+              className="bg-white shadow-sm p-6 flex items-center justify-between rounded-2xl"
             >
               <div className="space-y-2">
                 <p className="text-sm font-medium text-gray-500">{stat.title}</p>
                 <h3 className="text-3xl font-bold">{stat.value}</h3>
               </div>
-              <div className={`p-4 rounded-xl ${stat.color}`}>
+              <div className={`p-4 rounded-xl ${stat.color} shrink-0`}>
                 <Icon className="w-6 h-6" />
               </div>
             </div>
@@ -140,7 +140,7 @@ export default function TenantOverview() {
       </div>
 
       {/* Graph Chart Section */}
-      <div className="card bg-base-100 shadow-sm p-6 rounded-2xl">
+      <div className="bg-white shadow-sm p-6 rounded-2xl">
         <h2 className="text-lg font-bold mb-4">Rental Activity Analysis</h2>
         <div className="w-full h-64">
           <ResponsiveContainer width="100%" height="100%">
